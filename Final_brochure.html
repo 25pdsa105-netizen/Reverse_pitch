@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171114">
+  <meta name="description" content="Links Club presents Reverse Pitch — Problems Looking for Builders at Stella Maris College.">
+  <title>Reverse Pitch | Links Club</title>
+  <style>
+    :root {
+      --ink: #171114;
+      --ink-soft: #24191d;
+      --maroon: #711b31;
+      --maroon-dark: #4d1022;
+      --gold: #f2bd36;
+      --gold-deep: #d99b17;
+      --paper: #f7e9cf;
+      --paper-light: #fff5e4;
+      --paper-shadow: #dfc69b;
+      --muted: #5b4b42;
+      --white: #fffaf1;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 15% 8%, rgba(242,189,54,.11), transparent 27rem),
+        radial-gradient(ellipse at 90% 30%, rgba(113,27,49,.12), transparent 30rem),
+        var(--ink);
+      font-family: "Trebuchet MS", Arial, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(23,17,20,.94);
+      border-bottom: 1px solid rgba(242,189,54,.35);
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      max-width: var(--max); margin: auto; padding: 12px 22px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 11px;
+      color: var(--paper-light); text-decoration: none; font-weight: 900;
+      letter-spacing: .08em; text-transform: uppercase; font-size: .88rem;
+    }
+    .brand-mark {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: grid; place-items: center; color: var(--ink);
+      background: var(--gold); font-size: 1.15rem;
+      box-shadow: 0 0 0 3px rgba(242,189,54,.18);
+    }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a {
+      color: #f8e9d0; text-decoration: none; font-size: .83rem;
+      font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+      opacity: .88;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 11px 18px; border-radius: 4px; text-decoration: none;
+      background: var(--gold); color: #24170c; font-weight: 900;
+      text-transform: uppercase; letter-spacing: .07em;
+      border: 2px solid var(--gold); box-shadow: 4px 4px 0 var(--maroon);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .nav-cta:hover, .button:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--maroon); }
+    .hero {
+      max-width: var(--max); margin: 28px auto 64px; padding: 0 22px;
+      display: grid; grid-template-columns: minmax(0,1.18fr) minmax(290px,.82fr);
+      gap: 22px; align-items: start;
+    }
+    .hero-main {
+      position: relative; overflow: hidden; min-height: 570px;
+      padding: clamp(28px,5vw,62px);
+      background:
+        linear-gradient(135deg, rgba(15,12,13,.94), rgba(33,20,23,.96)),
+        repeating-linear-gradient(135deg, transparent 0 12px, rgba(255,255,255,.025) 12px 13px);
+      color: var(--paper-light);
+      border: 1px solid rgba(242,189,54,.42);
+      box-shadow: 10px 10px 0 rgba(113,27,49,.55);
+    }
+    .hero-main:after {
+      content: ""; position: absolute; width: 390px; height: 390px;
+      right: -135px; top: -135px; border: 2px solid rgba(242,189,54,.28);
+      border-radius: 50%; box-shadow: 0 0 0 28px rgba(242,189,54,.035), 0 0 0 60px rgba(242,189,54,.025);
+    }
+    .college-brand {
+      position: relative; z-index: 2; display: flex; align-items: center;
+      gap: 13px; max-width: calc(100% - 145px); min-height: 76px;
+      margin: 0 0 30px;
+    }
+    .college-brand img {
+      flex: 0 0 62px; width: 62px; height: 62px;
+      object-fit: contain; border-radius: 50%; background: #fff;
+      border: 2px solid #e7d4a8; padding: 2px;
+    }
+    .college-brand-text { min-width: 0; }
+    .college-brand-text strong {
+      display: block; color: #fff0d5; font-size: .9rem;
+      letter-spacing: .075em; line-height: 1.25; text-transform: uppercase;
+    }
+    .college-brand-text span {
+      display: block; margin-top: 4px; color: #d9c6a8;
+      font-size: .67rem; font-weight: 800; letter-spacing: .08em;
+      line-height: 1.35; text-transform: uppercase;
+    }
+    .college-brand-text small {
+      display: block; margin-top: 7px; color: var(--gold);
+      font-size: .68rem; font-weight: 900; letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .links-curve-logo {
+      position: absolute; z-index: 2; top: 24px; right: 24px;
+      width: 124px; height: 124px; object-fit: contain;
+      background: #fff; border: 2px solid #e7d4a8;
+      border-radius: 50%; padding: 5px;
+      box-shadow: 4px 5px 0 rgba(113,27,49,.7);
+    }
+    .hero h1 {
+      position: relative; z-index: 1; margin: 0;
+      font-family: Impact, "Arial Narrow", sans-serif;
+      font-size: clamp(3.6rem,8.5vw,7.5rem); line-height: .84;
+      letter-spacing: -.025em; text-transform: uppercase;
+      transform: rotate(-2deg);
+      text-shadow: 4px 5px 0 var(--maroon-dark);
+    }
+    .hero h1 span { display: block; color: var(--gold); }
+    .hero-subtitle {
+      position: relative; z-index: 1; display: inline-block;
+      margin: 28px 0 24px; padding: 9px 17px;
+      color: var(--ink); background: var(--paper);
+      font-family: Georgia, serif; font-weight: 700; font-size: clamp(1rem,2vw,1.3rem);
+      transform: rotate(-1deg);
+      box-shadow: 5px 5px 0 var(--maroon);
+    }
+    .hero-copy { max-width: 620px; color: #e9ddcb; font-size: 1.02rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 26px; }
+    .button.secondary {
+      background: transparent; color: var(--paper-light); border-color: var(--paper-shadow);
+      box-shadow: 4px 4px 0 var(--gold-deep);
+    }
+    .hero-side {
+      display: flex; flex-direction: column; gap: 18px;
+      align-self: start; min-width: 0;
+    }
+    .event-stamp {
+      flex: 0 0 auto; height: fit-content; padding: 20px 24px 22px; color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--paper-shadow);
+      clip-path: polygon(2% 0,98% 2%,100% 95%,96% 100%,3% 98%,0 5%);
+      box-shadow: 6px 6px 0 var(--gold-deep);
+    }
+    .event-stamp h2 {
+      margin: 0 0 10px; color: var(--maroon);
+      font-family: Impact, "Arial Narrow", sans-serif;
+      font-size: 2rem; text-transform: uppercase; letter-spacing: .04em;
+    }
+    .detail {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 8px 0; border-top: 1px dashed #c6a978;
+      font-weight: 800;
+    }
+    .detail b { min-width: 76px; color: var(--maroon); text-transform: uppercase; font-size: .76rem; letter-spacing: .06em; }
+    .detail span { color: #34251d; }
+    .section-wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px 70px; }
+    .section-head {
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 20px; margin-bottom: 22px; color: var(--paper-light);
+    }
+    .section-head h2 {
+      margin: 0; font-family: Impact, "Arial Narrow", sans-serif;
+      font-size: clamp(2rem,4vw,3.2rem); text-transform: uppercase; letter-spacing: .04em;
+    }
+    .section-head p { max-width: 420px; margin: 0; color: #d6c4aa; }
+    .paper-panel {
+      position: relative; padding: clamp(22px,4vw,42px);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(160,111,54,.08) 0 1px, transparent 2px),
+        radial-gradient(circle at 80% 70%, rgba(160,111,54,.07) 0 1px, transparent 2px),
+        var(--paper);
+      background-size: 17px 17px, 23px 23px, auto;
+      border: 1px solid var(--paper-shadow);
+      box-shadow: 9px 9px 0 rgba(113,27,49,.7);
+      color: var(--ink);
+    }
+    .paper-panel:before {
+      content: ""; position: absolute; inset: 8px;
+      border: 1px dashed rgba(113,27,49,.22); pointer-events: none;
+    }
+    .ribbon {
+      display: inline-block; padding: 9px 18px; margin: 0 0 22px;
+      background: var(--maroon); color: white; text-transform: uppercase;
+      font-weight: 900; letter-spacing: .08em;
+      box-shadow: 4px 4px 0 var(--gold);
+      transform: rotate(-1deg);
+    }
+    .journey {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 12px;
+      margin-top: 26px; text-align: center;
+    }
+    .journey-step {
+      position: relative; padding: 20px 12px;
+      background: rgba(255,250,241,.7); border: 1px solid #c9aa77;
+    }
+    .journey-step .symbol { display: block; font-size: 2.2rem; margin-bottom: 8px; }
+    .journey-step strong { display: block; color: var(--maroon); text-transform: uppercase; font-size: .88rem; letter-spacing: .05em; }
+    .journey-step small { color: var(--muted); }
+    .journey-step:not(:last-child):after {
+      content: "➜"; position: absolute; right: -18px; top: 42%;
+      z-index: 2; color: var(--gold-deep); font-size: 1.4rem; font-weight: 900;
+    }
+    .expo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: center; }
+    .expo-copy { font-size: 1.08rem; }
+    .challenge-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .challenge {
+      min-height: 116px; display: flex; flex-direction: column; justify-content: center;
+      align-items: center; gap: 8px; padding: 14px; text-align: center;
+      background: var(--paper-light); border: 1px solid #c9aa77;
+      box-shadow: 3px 3px 0 #e3c995; font-weight: 900; color: var(--maroon);
+    }
+    .challenge span { font-size: 1.8rem; }
+    .steps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .step-card {
+      padding: 25px; background: var(--paper-light);
+      border: 1px solid #c8a978; box-shadow: 5px 5px 0 #e1c590;
+    }
+    .step-card h3 { margin: 0 0 8px; color: var(--maroon); text-transform: uppercase; font-size: 1.15rem; }
+    .duration {
+      display: inline-block; padding: 6px 12px; margin-bottom: 12px;
+      background: var(--gold); color: #23170b; font-weight: 900;
+      text-transform: uppercase; font-size: .78rem; letter-spacing: .05em;
+    }
+    .rules {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+      padding: 24px; background: var(--maroon); color: var(--white);
+      border: 1px solid #a85b6d; box-shadow: 7px 7px 0 var(--gold-deep);
+    }
+    .rule {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 10px; background: rgba(255,255,255,.055);
+    }
+    .rule i { flex: 0 0 10px; width: 10px; height: 10px; margin-top: 7px; border-radius: 50%; background: var(--gold); }
+    .pitch-points { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .pitch-points span {
+      padding: 10px 15px; background: var(--paper-light);
+      border: 1px solid #c7a875; color: var(--maroon); font-weight: 900;
+    }
+    .closing {
+      max-width: var(--max); margin: 0 auto 55px; padding: 0 22px;
+    }
+    .closing-inner {
+      padding: 36px; text-align: center; color: var(--paper-light);
+      background: linear-gradient(120deg,var(--maroon-dark),var(--maroon));
+      border: 2px solid var(--gold); box-shadow: 8px 8px 0 #a87920;
+    }
+    .closing-inner h2 {
+      margin: 0 0 10px; font-family: Impact, "Arial Narrow", sans-serif;
+      font-size: clamp(2rem,4vw,3rem); text-transform: uppercase; letter-spacing: .04em;
+    }
+    .closing-inner p { margin: 0 auto 22px; max-width: 720px; color: #f1dfc5; }
+    footer {
+      padding: 25px 20px; text-align: center; color: #cdbb9f;
+      border-top: 1px solid rgba(242,189,54,.28); font-size: .8rem;
+    }
+    footer strong { color: var(--gold); }
+    @media (max-width: 820px) {
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-main { min-height: auto; }
+      .hero-side { display: grid; grid-template-columns: 1fr; }
+      .college-brand { max-width: calc(100% - 112px); }
+      .links-curve-logo { width: 100px; height: 100px; top: 20px; right: 18px; }
+      .expo-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .hero { margin-top: 14px; padding: 0 13px; }
+      .section-wrap, .closing { padding-left: 13px; padding-right: 13px; }
+      .hero-side { grid-template-columns: 1fr; }
+      .college-brand { max-width: calc(100% - 82px); gap: 9px; margin-bottom: 24px; }
+      .college-brand img { flex-basis: 48px; width: 48px; height: 48px; }
+      .college-brand-text strong { font-size: .72rem; }
+      .college-brand-text span, .college-brand-text small { font-size: .55rem; }
+      .links-curve-logo { width: 76px; height: 76px; top: 18px; right: 13px; }
+      .journey { grid-template-columns: 1fr 1fr; }
+      .journey-step:nth-child(2):after { display: none; }
+      .challenge-grid { grid-template-columns: 1fr 1fr; }
+      .steps-grid, .rules { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 8px; }
+      .hero h1 { font-size: 4rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="brand-mark">✦</span> Links Club · Computer Science</a>
+      <div class="nav-links">
+        <a href="#journey">Event flow</a>
+        <a href="#expo">Problem expo</a>
+        <a href="#building">Solution building</a>
+        <a href="#guidelines">Guidelines</a>
+      </div>
+      <a class="nav-cta" href="#event-details">Event details</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-main">
+        <div class="college-brand">
+          <img src="data:image/webp;base64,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" alt="Stella Maris College crest">
+          <div class="college-brand-text">
+            <strong>Stella Maris College</strong>
+            <span>Autonomous · Chennai – Tamil Nadu</span>
+            <small>Department of Computer Science presents</small>
+          </div>
+        </div>
+        <img class="links-curve-logo" src="data:image/webp;base64,UklGRvQSAABXRUJQVlA4WAoAAAAgAAAAqQAAyAAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZWUDggBhEAANBKAJ0BKqoAyQA+nUadSiWjoqGqFbtAsBOJZG7dXoMsHm/Oftz+f/GnOa1R5k3NPnY/yfqP8wD9bekl5h/2x9Y70OegB/VP871kvoI+W/+7vwpf3b/semLmu3Zt/uPE/zafD5S9yf15zt/1ver8u9Q72H4JO0oAB3RP1Xm/9lfYA4JL0D2Av1H6PGhX7B9hPpjHO+7MkAX3ZjdPMDqm0kQC8JTpUULTumTueTDKMMelkzDY741VKPtumFCrvj/5JGeorc761bGMifb5/B68jbLxIan16caIXxunFteW/PHqfIPI1gA0sATNVYMKinhJ4IeuAMAVE22SZ7hbYp33/2v77TkthxJVuC8dXoLN/f2IGUVX5Zeg3aug3PbpOYLOfEv7fFxZI3s/7O/mZ+Vy3/3i37MzyUeAY5OYIXhywUpLbPBZksmAdPpcINzWStkyG3gwYFndhcyctfHGLsUY/UXdHac8yQU+cTXFNBpkWUZLt6+iAIhFfjWu6L4kBqB7TSjSZoBibO1jm1jYk7raV01WkEuCjZ8bQGT7cV2YC9/2ZYrBYjmpTUnDMo7Eh8BLB31vCmCKUIraJ4sU+4Za/qLeSFtNTdtEgaL3pV8dw8bhLJudu5E20dbye1IgHlVqPfV/9l9akTlj/wrzXO45FD5e7i2KqYbqeUr81CDm3q3tIHPfAoRRTC94nHsyIjc1+OivLk8mAOPkqct7svpXxSFmr0HBq8uhZbwesBOO+79WZDEUtd4oAk/wH1cs9qK5hvMk4ILo+q+f4zDv9jRTaiP659fO7z+hmO9Fc028/gAA/vq2gAABcjm4CHKWk3NrVPLy8a42PJW4adgiT5+lTHzu1ZaL8SsCBoUywKv/QCBGCwxdE14OugVhm1DumhSRzV0MkjfflwEQXz6EzkZZTIsZw8/ZrmZVZoJSS4tlTRjUuwhfNh/91Zhmp9ZElwWWNlrlxVu80PBwKUznYzxyYq9oZPNhEPDGGNMsysVobC59JL8r7Q7A1Aej3hDnqJVpldDFcS1zlAU2StSkgH0fRYAfkyj6JGDiAdf+9rKYRvmKFZMn3hQ9uIAJHxaPhgQ+e5r+dtlhQIkxjbeMKLROE4wiSTbxtv3sgUmilxe452t7/r6WDPQ9xQq4OO07rCAt3nAtHZpD9mOU/4HF5uZfKZ7NRCwfRof+b/SKjHRTzxTtGqCjsmiOEB1fmphDT2nkz/vGHkBNBFSDG31gc0diVurI59PvQHpPFXBsO6uZ3Ci0Bx21J2uBObV9UQkxzNOY4XJU3Bm3RLoKFWf8xw+SOWoThmm0v6wGuaZkMU15DCLA/3ShLo6cNnAr+Fi+qYj4atfBFSzYQSzSCoNs0f5LN5HGWF4tCSu0U91dszC27A/ufceKVcfpF59ZGzJbvLIsMUSoeZm1KVKNe5NyMmWruodBwakzeUkcWz3p58yXGZzLeCe+5IN/1urteXT+UFS5muQM+cIsiV8+FVdvjuyQOUIRKVOpDdqi03oHCu7T5FdPnSCYy3Zbapp9v8Fak7PuQuIbc4jrDzeILR4FU6PA877bSHmO2mpHmaQ1SjNetRHCMU0XWpmN88tMcW7ejZEZL/NvcEltgsPLtqEtZ6e+E34Yf7yGzgU050HrzVm3eWJ9cBp/N1J+PT1ZVnW9k4Op8csrAEc9koxGQ6E0h954U6ujMs3xrwnXXcO1ytBs/ZbuWoonlZHLBVbFWU4jP3Hem5CNdOHZsW8BTxdm1+TuJJbIDpKT8dUq1vD0/8zYzs7mnTyxyPwRBqH/uzKSZ2vujllC0PuTIry5s7ADiGyPCq3p84uqWMD0aNXgkJ2E69m4crCeUueU8VmfwtOKKBfBGn3S7vZJ3D6wr5MIdQfuTTDDv0ydqzz9bbbcHWUucRGBT78iqtz3SzfgmhNwcU/tUrJd7eqpH74NEU7dGzlO+JHOiA7sczllDHOFqXBx8OJuLCob7Adon1aJ2Ztttregq+jbXzNAlNX3wZu74OaSkxIqZ9R07coxTicG9xOdFffYPELd04ben+2MxL3xumwAAreewdqA4q4I1tyc6JMDy06YvnT8OVeb15y1iWs7xWDJKIBKZPjbYbVq4usazTdUDrJCmIt59eqcJbSsNjSTnXPFw59T4N7n7R6P2G7x+Z4DyUu0OMWwemPvMWv+WB5sOqWCeJ4zRCwiZx2msDx2D85MM6fK3A+IfB8WOhSxGNgyfDiIq0H0+MIu5iDtSZUvfzdndH8pW2F1clIlVN8R5MgnNNhhh0eJC/8WFfiXasST/QD8npIbsv4pZ/+kRIY34Ll+6HaHHmk+HAgHWvvifh6wsiVfOwn2TaVvGiIC3uZBmOP0frovUwYmVfKlp3FvO8jYA9bTSz3jI4O6dw0N2iu1BtJlH8V5DLX7vQg3p//B2jNuzmIQWta/DWl4fvlXjfxoxl5wRftij49G55EEDK5wW8bnTxMShJYC+tZjhegotaUaUbu2KtrIw6/Y+13ErgEKKJK50BihLCn9LTsKGVN4/Pbu8fyj4PpHd5TiMmbec5inUP6psaTRyNbFCbThap+lq4CLnaQazVnbR5dpuwgK4bODeXddOSE/eZG9NHVEy5H5K12Po9+WW57LAGeEWPtqBMXgyWL0NpUmIA82qOhG0rgle1y+hEIQOab8CcAiBQrqlZ+Uxe2iclCavKVjyEe4rpUzTD6BDTJ1OLyvyelr27oiPRQDjgIZv8aVao/0a0Jjlbc+4GR811rud4TBVitCcBLtMwDfTA2pD8woGnrvZcnGQcccf/dSWdc3kqSNlwFJxaJVR3G8d6jfOpeqykU81l/1/z2hBoNhav/kBmtybW5d0G2N7/Sxe13oq1kUA/vbX1KxVQo1ReLMU7/PUzIUzyqjXenTfrQYIUwb7ExwSK5XsxKR5ymTm+UfXRryO5UtmaI7kJOzjmS4+gnT6P0btpbfDQ4we9yLZNK9mxCUHjZO2WwO7Zpi63vjwhxEmT8Sg9IVZaZFM8zpVInx1FqPQHVWgIUWuzX+VYzLaVI3ERWLNu0Znx8uhRSCHgAdITUyoPi9XtGwhf3WeTWpv5AQ9i/Ji/bflwJYypLyh5Khwj7DhMccHhQLIN7vmUMRjKg1isSCve4Z4VzdxcxsWZVD6cKIVslYeovFThE0a3/xoDNew8JN3UmJmCoXRSLYjX5SJW9KxRcBt2lpx3e4b8HBsRfkfjmz9ZDxWRJthRU4dHJz1i69YL6NmIB1ObVWSFaRblNKPb0YhANc91VGApFM2Z8JnMslOPAa5jBUMIQ2kI6Cc0KD0ekMvf5qhow0PA+f2j192tqlSxlYbbQYMtDhFPta2JQgbWSxVPVavGhO7UsBMZpZe1KoZ+1iF0Md8LMHL3cYoayELSu9Lh6kY6LmYiJ89zUR87/hHG9wsvCeC2FqH5lLIe8l0/c/wScvNqvBsNO5CGiQREFHubhdJlDh5XVZIbUH3J9QKbQStr7qRq+IcUpaFo1TfJ2SmLAqdKKmiGEi/fS29Bn0Q+Zk9GFz6GpEg+kcvahWG9gFakGmk9W+iyy9zg+ODAlg+PXoSl/BD3aB8n5stkFQeAA/nDP0uUTUqMHNj8QwRBJl5pyUJKkYfnGhF5bPZ2RclcTm3nyICo85vhv9//B1MG7FFsprnZYX9EyyJp94TVurr/MCZkt1WWOXMAVovNIiOQB/dn47zi34AfT/Te6V4gQgHfHYge2n/mWngzPUOQ5C+/rHewQCUtU4/IIXLB/GHsGJThtj3+0fj2Z/1lULYCc1K+ATCQ8iSNaytK/HDRvjXn7VFK2uJ9YIBz1cHwq/o3pYwixIE8/DHDvIA+s7MeaWhgAG+/pzq92llM2DPiGmqo1dQOC9LkQQpJY8ks8V7H0wpYuMblhwZjF3h0gapKvHokcxlFfFqG47q5rLMkbJYpcyOMvHQ1vUdTC7a7TR4N91mvR4+KwL+3vJ8Z9eLbnhmdsmmMdhtmm79KgaCPivj6VGOuRXIy5Xv38a5VtnHp5NRjy6Ka/ZX3IrhCC1ljpX/1mw8xWxMRosBTTIkzKHmatXT2KisOmHK3sunwavzeUNwk/inGnK9k61qB6w+qUqRlBcgp7UI3kK6lNxf9VetXgIKYIpGME3YyZCNtULO2CU+N16Zd+5T+oRlCRXDS0DP89W4EYGXlBLC1g0AYjsSTexeuEvZrKA/D1gK+SlGvS6JUPaEFw5sft+qLuSU4pzYate8t2g0ezowBAwf4dMdelZBCpfewiSAscE8WhXnLX8Ec3pRmLEhmXaz4KO88PR3EY+/Vg5atAwZpQiEQDDndkgCSJ6AwDWPZIUs4jToHZzsAUU3yHimaPGaHPm7OWzZ33BuBJTzBvGH1/4frlZqF/27dS5x9pi8Hh6ivNdnxPcHDjhoQl/cUKxGTSGwsNmFyUvQI2of82B3ToUzOotI/W27evSMId1vYZ0mqIHsK46Awhd/f85H2dQ8uAmgn7fhjSZiAJdB12WyNPr1nyAE6mDwBCiBhvokgbKrWSYAS2O++tp6HkjKKaMyHEuyKQqBxCAc7MnQ6aOz8uOjmkUMUdUUZM7m+N4++sCZ9YA4MHFbcIoIqWpfbZS/p+8sqGPytyDsM1AZlLTa62vCDEaXDQspG6Gcz7iv4+rrvsxaPjV28/NsJJ7Jsylr+3CNUStkrXvNTXInj61CpcfgkcGWSE2u/7er/P2tFhJHeBTD4sOwZQtTHyWfA3Xje+DeMImqfrCO8BTtQtKCACbQfMKq7DE2v4GT9lIaFiukZ+SFOiDtAiK64u/mWoy6a1uEIKb53bEuSpaNJhcUeRAGrxD97Z1+CYl2z16YInPuygrrvie01prWSALEL/TCWb+/gRKtzUrD3HWkpIDs1DoGefYMY7MkLQiuyH2fNDAj/sYSL6XDHv8cPCWRnN0vRxQ6tW5A1m9CTtbhdbIR/YVe/BeuwZGaocvKAU+uyv4MXQYFKgCdTbDCiP8dMaqCGxoArqaFVZj5jHHz+rCpaG7Iih08jZ+hDCm8ABcc6t67PxbrPZAMsmPa6R+jCVxt0VLiMDcuNgjvg3n5eRe+qwHNOmphd/hI+MuMqAufDQSsN6+RBxV/CTkYkD+SSdu1P9YJo9uIFpoxsDA//NwArsZ1QG1IO4rntKB1uZuNM5G6PqywVek1wujHVmHnFhgouVAGptJdjYKGXoA7Ne+tklE7QvV9nqRvmMp/adHsAxyrl1OKxjTRj0nEAf/Yl2jxkhBUX4uTYSotf5UxxB3R+EtM6RWfvP6Im6G0Z4ulemTpBrg6RCwAG7P4Xv0bD4cdrSoAwBmDDZK0ooOnBKNo09l2HxpXH/Jx0LLi7zowT6njsCLGYFLa4UAt6Iadz+/Brjri/BU2L6mKLhMQ4sqmT2y4sjoIJohuUXH7+1V7dpT1mHnVq5hWVCflvEPJUTlVbBDD+Bkh7G5WSyhjR1mshhasL6BzJ+jVbfxQ9bpgtObKM7FmpDH/l/hjpE3vE03G1J79G/ZRQ3JBovggDIH9wstNOsH9xflgehyWZjQ1UBoSHD/Hq/d8nHwcX+2t4SY+Ay5iYx21MnS6qUkDEUXh1M0H7Anvv1gmtQzlpywQ52obgJHKrbCRItwRYcgQVYRDtFPZxarYut7lyY2cAUEDQH1eFQ1AIg+uqGfpxYOnguRO4A1woN3bfdmAVbA19TJo4pRaCXa1J2pEChtB/k0RIPUok0Wn8Rg3NBrjmr6PNzIgV+m3rtnbER7EcJyiGDYgmy9EHdAF0SbG9zVBaYDwEmN/p+VpNkCaGlDZEdJAwOGvUgTtlmYwAAAAAAA" alt="Links Club, Department of Computer Science logo">
+        <h1>Reverse <span>Pitch</span></h1>
+        <div class="hero-subtitle">Problems Looking for Builders</div>
+        <p class="hero-copy">Real-world challenges are on the table. Meet students from other departments, form a team, and turn a problem into a practical solution.</p>
+        <div class="hero-actions">
+          <a class="button" href="#event-details">Explore the event</a>
+          <a class="button secondary" href="#journey">See the event journey</a>
+        </div>
+      </div>
+
+      <aside class="hero-side" id="event-details">
+        <div class="event-stamp">
+          <h2>Mark the date</h2>
+          <div class="detail"><b>Date</b><span>10 December 2026</span></div>
+          <div class="detail"><b>Time</b><span>10:00 AM – 12:30 PM</span></div>
+          <div class="detail"><b>Venue</b><span>Temenos Lab, F Block</span></div>
+          <div class="detail"><b>Entry</b><span>Individual participation · Both shifts</span></div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-wrap" id="journey">
+      <div class="section-head">
+        <h2>The Event Journey</h2>
+        <p>Four stages. One shared challenge: collaborate, create, and present a solution.</p>
+      </div>
+      <div class="paper-panel">
+        <div class="ribbon">From challenge to solution</div>
+        <div class="journey">
+          <div class="journey-step"><span class="symbol">🏪</span><strong>Problem Expo</strong><small>Explore real-world challenges</small></div>
+          <div class="journey-step"><span class="symbol">👥</span><strong>Team Formation</strong><small>Connect across departments</small></div>
+          <div class="journey-step"><span class="symbol">⚙️</span><strong>Solution Development</strong><small>Build a practical response</small></div>
+          <div class="journey-step"><span class="symbol">💻</span><strong>Final Presentation</strong><small>Pitch your team's solution</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="expo">
+      <div class="section-head">
+        <h2>01 · Problem Expo</h2>
+        <p>Problems looking for builders — choose a challenge worth solving.</p>
+      </div>
+      <div class="paper-panel expo-grid">
+        <div class="expo-copy">
+          <div class="ribbon">Real-world challenges</div>
+          <p>Event coordinators introduce challenges from different domains. Explore the problem space, ask questions, and identify the challenge your team wants to take on.</p>
+          <p><strong>Duration: 15 minutes</strong></p>
+        </div>
+        <div class="challenge-grid">
+          <div class="challenge"><span>✚</span>Healthcare</div>
+          <div class="challenge"><span>🌱</span>Sustainability</div>
+          <div class="challenge"><span>🚌</span>Urban Mobility</div>
+          <div class="challenge"><span>🏫</span>Campus Life</div>
+          <div class="challenge"><span>🏭</span>Industry</div>
+          <div class="challenge"><span>🤝</span>Social Impact</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="building">
+      <div class="section-head">
+        <h2>02 · Build the Solution</h2>
+        <p>Once your team confirms its challenge, work together to develop a practical response.</p>
+      </div>
+      <div class="paper-panel">
+        <div class="duration">Duration: 1 hour</div>
+        <div class="steps-grid">
+          <article class="step-card">
+            <h3>Product Prototype</h3>
+            <p>Build or demonstrate a product that responds to the selected problem.</p>
+          </article>
+          <article class="step-card">
+            <h3>Business Policy / Service Workflow</h3>
+            <p>Recommend a framework or map a service workflow that addresses the challenge.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="guidelines">
+      <div class="section-head">
+        <h2>Team Rules & Guidelines</h2>
+        <p>Keep the collaboration fair, focused, original, and respectful.</p>
+      </div>
+      <div class="rules">
+        <div class="rule"><i></i><span>Teams must have <strong>4–6 members</strong>.</span></div>
+        <div class="rule"><i></i><span>No two team members may be from the same department.</span></div>
+        <div class="rule"><i></i><span>Each team must choose one unique problem.</span></div>
+        <div class="rule"><i></i><span>Web access is available for 20 minutes during solution development. AI tools must not be used during this period.</span></div>
+        <div class="rule"><i></i><span>All team members should contribute and be ready to explain the solution.</span></div>
+        <div class="rule"><i></i><span>Solutions may be prototypes, proposed flows, policies, products, services, or other practical formats.</span></div>
+        <div class="rule"><i></i><span>Respect originality, acknowledge sources, and protect private or confidential information.</span></div>
+      </div>
+    </section>
+
+    <section class="section-wrap" id="presentation">
+      <div class="section-head">
+        <h2>03 · Final Presentation</h2>
+        <p>Make it clear. Make it count.</p>
+      </div>
+      <div class="paper-panel">
+        <div class="duration">5 minutes per team</div>
+        <p>Each team presents its completed solution to the judges. Explain the problem, your approach, what you built, and how it can make a difference.</p>
+        <div class="pitch-points">
+          <span>The problem</span><span>Your insight</span><span>The solution</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="closing-inner">
+        <h2>Bring the idea. Build the answer.</h2>
+        <p>Registration is individual. Teams will be formed during the Networking session. Open to students from all departments and both shifts.</p>
+        <a class="button" href="#event-details">10 December · Temenos Lab</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>LINKS CLUB</strong> · Department of Computer Science · Stella Maris College (Autonomous), Chennai<br>
+    Reverse Pitch — Problems Looking for Builders
+  </footer>
+</body>
+</html>
